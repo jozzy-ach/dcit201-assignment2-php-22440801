@@ -49,3 +49,54 @@ A `private` property can only be accessed or changed inside the class that decla
 ### AI tool statement
 
 I used an AI coding assistant to help implement and verify Q1 and to explain PHP encapsulation concepts.
+
+## Q2 - Inheritance
+
+### Run
+
+```powershell
+cd q2-inheritance
+php index.php
+```
+
+### Output
+
+```text
+Jasmine Rice 5kg (FD-001) - GHS 120.00 - Expiry: 2025-12-31
+Fresh Milk (FD-002) - GHS 24.50 - Expiry: 2027-01-15
+Laptop (EL-001) - GHS 4500.00 - Warranty: 24 months
+Campus Phone X (EL-002) - GHS 2200.00 - Warranty: 12 months - Storage: 128GB
+Jasmine Rice 5kg expired: yes
+Fresh Milk expired: no
+After 10% phone discount: Campus Phone X (EL-002) - GHS 1980.00 - Warranty: 12 months - Storage: 128GB
+SmartPhone is a Product: yes
+SmartPhone parent class: ElectronicItem
+```
+
+### Inheritance explanations
+
+`SmartPhone` can use `$this->name` because `name` is declared `protected` in `Product`, so it is accessible to `Product` and every subclass. `SmartPhone` cannot use `$this->sku` because `sku` is `private` in `Product`, making it accessible only inside `Product`. Subclasses access the SKU through inherited `getSku()`.
+
+Trying to override `getSku()` in `FoodItem` is rejected because the method is declared `final` in `Product`.
+
+Example attempted override:
+
+```php
+class FoodItem extends Product
+{
+    public function getSku(): string
+    {
+        return 'changed';
+    }
+}
+```
+
+PHP error:
+
+```text
+Cannot override final method Product::getSku()
+```
+
+### AI tool statement for Q2
+
+I used an AI coding assistant to help implement and verify Q2 and to explain PHP inheritance concepts.
