@@ -130,3 +130,46 @@ To add a gift voucher payment type, add a `GiftVoucher` class that implements `P
 ### AI tool statement for Q3
 
 I used an AI coding assistant to help implement and verify Q3 and to explain PHP polymorphism concepts.
+
+## Q4 - Abstraction
+
+### Run
+
+```powershell
+cd q4-abstraction
+php index.php
+```
+
+### Output
+
+```text
+CSV export:
+Student ID,Name,Score
+22440801,Acheampong Jozzy,82.5
+22440802,Ama Mensah,74
+22440803,Kofi Boateng,91
+3 records - Generated on 2026-12-26
+
+Markdown export:
+# Lab Scores
+| Student ID | Name | Score |
+| --- | --- | --- |
+| 22440801 | Acheampong Jozzy | 82.5 |
+| 22440802 | Ama Mensah | 74 |
+| 22440803 | Kofi Boateng | 91 |
+**3 records** - Generated on 2026-12-26
+
+Saved CSV: C:\Users\user\Desktop\dcit201-assignment2-php-22440801\q4-abstraction\output\lab_scores.csv
+Saved Markdown: C:\Users\user\Desktop\dcit201-assignment2-php-22440801\q4-abstraction\output\lab_scores.md
+ReportExporter instantiation rejected: Cannot instantiate abstract class ReportExporter
+```
+
+### Abstraction explanations
+
+`export()` is `final` because the export workflow is shared and must remain consistent: build the header, add each row, and add the footer. `formatHeader()` and `formatRow()` are abstract because their formatting differs for CSV and Markdown.
+
+The `Exportable` interface defines the public methods required for saving and exporting a report. `ReportExporter` provides the shared export algorithm and footer behavior while deferring format-specific header and row output to subclasses. `Timestampable` supplies reusable date stamping through `stamp()` for all exporters.
+
+### AI tool statement for Q4
+
+I used an AI coding assistant to help implement and verify Q4 and to explain PHP abstraction concepts.
