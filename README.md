@@ -100,3 +100,33 @@ Cannot override final method Product::getSku()
 ### AI tool statement for Q2
 
 I used an AI coding assistant to help implement and verify Q2 and to explain PHP inheritance concepts.
+
+## Q3 - Polymorphism
+
+### Run
+
+```powershell
+cd q3-polymorphism
+php index.php
+```
+
+### Output
+
+```text
+Amount: GHS 200.00 | Method: MTN Mobile Money (0241234567) | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 5678 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: GCB Bank Transfer | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Invalid mobile money number rejected: Mobile money phone number must be 10 digits and start with 0.
+```
+
+### Polymorphism explanation
+
+`checkout()` accepts only an object implementing `PaymentMethod`. It calls `getName()` and `getFee()` polymorphically; PHP dispatches each call to the implementation used by the actual object. The function itself never checks or changes for a specific class.
+
+To add a gift voucher payment type, add a `GiftVoucher` class that implements `PaymentMethod` and defines `getName()` and `getFee()`. The `checkout()` function and existing payment classes would not need to change.
+
+### AI tool statement for Q3
+
+I used an AI coding assistant to help implement and verify Q3 and to explain PHP polymorphism concepts.
